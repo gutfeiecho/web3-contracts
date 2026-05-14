@@ -1,7 +1,25 @@
 import { network } from "hardhat";
 
 const { ethers } = await network.connect();
-
+/**
+ * 一整套NFT生态系统
+ * 第一幕：发行“钱”（MockToken）
+ * 动作：它首先创建了一个名为 "Reward Token" (代号 RWD) 的虚拟货币。
+ * 目的：在这个生态里，你需要一种“钱”来发工资（奖励）或者发红包（空投）。
+ * 结果：你得到了一个代币合约地址（0x4222...），并且系统自动给你铸造了 100 万个 RWD 作为启动资金。
+ * 第二幕：发行“画”（SimpleNFT）
+ * 动作：接着，它部署了你熟悉的 SimpleNFT 合约，并给自己铸造了第 0 号 NFT。
+ * 目的：这是生态里的核心资产。
+ * 结果：你得到了一个 NFT 合约地址（0x5710...），并且你的钱包里已经有了一个 NFT。
+ * 第三幕：搭建“银行”（NFTStaking）
+ * 动作：这里部署了一个质押合约。注意看参数，它把刚才的 NFT 地址 和 代币地址 都传了进去。
+ * 目的：这个合约的逻辑是：“如果你把 NFT 存到我这里（质押），我就按每秒 0.001 个 RWD 的利率给你发工资”。
+ * 关键一步：token.transfer 这行代码非常关键！它把 50 万个 RWD 转进了质押合约里。如果不做这一步，质押合约里没钱，就没法给你发奖励。
+ * 第四幕：搭建“红包台”（AirdropToNFT）
+ * 动作：最后部署了一个空投合约。
+ * 目的：这个合约的逻辑是：“只要你持有我们的 NFT，就可以来这里领 100 个 RWD”。
+ * 关键一步：同样，它也给空投合约转了 100 个 RWD，确保有人来领红包时，合约里有钱发。
+ */
 async function main() {
   // 从hardhat.config.ts的networks.sepolia.accounts中获取到地址信息
   const [deployer] = await ethers.getSigners();
